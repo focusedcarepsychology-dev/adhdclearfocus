@@ -22,8 +22,6 @@
   <link rel="stylesheet" href="/assets/brand.css"/>
   <title>ADHDclearfocus Member Resources</title>
   <link rel="canonical" href="https://www.adhdclearfocus.com/app" />
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{background:#0A1628;font-family:'DM Sans',system-ui,sans-serif;color:#fff;
@@ -145,8 +143,7 @@
       text-decoration:none;transition:transform 0.2s}
     .float-crisis:active{transform:scale(0.93)}
   </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R8CLJRBNM0"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R8CLJRBNM0');</script>
+  <script>window.dataLayer=window.dataLayer||[];try{window.acfAnalytics=localStorage.getItem('acf-analytics-consent')==='granted'}catch(e){}function gtag(){if(window.acfAnalytics)dataLayer.push(arguments)}</script><script defer src="/assets/analytics-consent.js"></script>
   <!-- Vercel Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
   <script src="/auth.js"></script>
