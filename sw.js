@@ -1,7 +1,7 @@
-// ADHDclearfocus Service Worker v107 — SEO-safe navigation mode
+// ADHDclearfocus Service Worker v108 — SEO-safe navigation mode
 // HTML navigations are always network-first and are never written to Cache Storage.
 // Only a tiny set of static/offline assets are cached for resilience.
-const CACHE_NAME = 'adhdclearfocus-safe-v107';
+const CACHE_NAME = 'adhdclearfocus-safe-v108';
 const STATIC_ASSETS = ['/offline','/crisis','/manifest.json','/favicon.png','/logo.png','/logo_sm.png'];
 
 self.addEventListener('install', event => {
