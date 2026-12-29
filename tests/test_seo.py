@@ -30,6 +30,12 @@ class SearchIntentTests(unittest.TestCase):
         self.assertIn("<h2>How do adults get referred in Ireland?</h2>", ie)
         self.assertIn("<h2>How much does it cost and how long is the wait?</h2>", ie)
 
+    def test_cost_section_shows_in_person_prices_without_competitor_links(self):
+        ie = page("adhd-assessment-ireland.html")
+        self.assertIn("\u20ac1,000 to \u20ac1,500", ie)
+        for gone in ("\u20ac440", "adhdpoint.ie", "veramentalhealth.ie"):
+            self.assertNotIn(gone, ie)
+
 
 if __name__ == "__main__":
     unittest.main()
