@@ -133,7 +133,7 @@
 
   <div style="font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:12px">👥 ADHDclearfocus Community</div>
   <h1>Ask. Share. <span>Understand.</span></h1>
-  <p>A moderated space for adults navigating ADHD. Ask questions, share what works, connect with others who get it. Anyone can read — sign in free to post.</p>
+  <p>A moderated space for adults navigating ADHD. Ask questions, share what works, connect with others who get it. </p>
   <div class="rules">
     <div class="rule"><span>✓</span><span>Be kind — everyone is figuring things out</span></div>
     <div class="rule"><span>✓</span><span>Share experience, not prescriptions</span></div>
@@ -173,7 +173,7 @@
 
   <!-- CLOUD INFO (shown only when server sync is not configured) -->
   <div id="cloudInfo" class="cloud-info" style="display:none">
-    <strong style="color:#fff">📱 Local mode:</strong> Posts are saved on this device because community cloud sync is not configured. Add COMMUNITY_BIN_ID and COMMUNITY_BIN_KEY in Vercel to enable cross-device syncing without exposing secrets.
+    <strong style="color:#fff">The community is not open yet.</strong> Posting and accounts are not switched on.
   </div>
 
   <!-- NEW POST BOX -->
@@ -234,40 +234,7 @@ const LS_KEY = 'acf_community_v3';
 let currentUser = null, selTagVal = '', curFilter = 'all', posts = [], cloudAvailable = false;
 
 // ── SEED POSTS ────────────────────────────────────────────────────
-const SEEDS = [
-  {id:'pin1',pinned:true,tag:'Question',
-   title:'Welcome to the ADHDclearfocus Community 📌',
-   body:'This is your space to ask questions, share what works, and connect with others who understand ADHD. Sign in with your email to post. Posts are moderated — be kind.',
-   displayName:'ADHDclearfocus Team',time:Date.now()-86400000*4,likes:14,replies:[],avatar:'🧠'},
-  {id:'s1',pinned:false,tag:'Attention',
-   title:'Brown noise completely changed my work from home life',
-   body:"Spent 2 years thinking I just couldn't focus. Then tried brown noise. Three weeks later I'm getting consistent 3-hour work blocks. The deeper frequency compared to white noise hits differently. Anyone else found specific audio that works?",
-   displayName:'anon8472',time:Date.now()-3600000*22,likes:28,replies:[
-     {author:'focus_fan',text:'Lofi hip hop works for me — predictable rhythm gives my brain just enough without distracting.',time:Date.now()-3600000*20},
-     {author:'rainsounds_ie',text:'Rain sounds only. No lyrics — even instrumental with variation pulls my attention.',time:Date.now()-3600000*17},
-   ],avatar:'🎧'},
-  {id:'s2',pinned:false,tag:'RSD',
-   title:'Completely shutting down after minor criticism — anyone else?',
-   body:'Manager made a small comment on a report. I spent three days convinced I was getting fired and that I am fundamentally incompetent. Intellectually I know it is disproportionate but in the moment it is 100% real. Is this RSD?',
-   displayName:'quietly_struggling',time:Date.now()-3600000*16,likes:38,replies:[
-     {author:'rsd_survivor',text:'24-hour rule changed my life. Never respond to anything that activates that feeling for 24 hours. The intensity reduces massively.',time:Date.now()-3600000*14},
-     {author:'adhd_ie',text:'I told my manager about RSD. She now starts feedback with "this comes from care not criticism." Sounds small — it is transformative.',time:Date.now()-3600000*11},
-   ],avatar:'💔'},
-  {id:'s3',pinned:false,tag:'Wins',
-   title:'Formal diagnosis at 34 — everything finally makes sense',
-   body:'After years of thinking I was lazy and broken, I got my diagnosis at 34. Reading about executive function, time blindness, RSD — someone wrote a biography of my life. The relief of understanding is indescribable. If you are on the fence — please get assessed.',
-   displayName:'finally_understood',time:Date.now()-3600000*9,likes:55,replies:[
-     {author:'late_dx_32',text:'31 here. Diagnosis was the single most useful thing that has ever happened to me therapeutically.',time:Date.now()-3600000*7},
-   ],avatar:'🎉'},
-  {id:'s4',pinned:false,tag:'Work & Study',
-   title:'Virtual body doubling — why is this so effective?',
-   body:'Working from home destroyed me. Then I started keeping a Zoom call open with a friend — barely talk, just work in the same room. I get 3x more done. The Focus Room on this platform does the same thing. The science on body doubling makes complete sense now.',
-   displayName:'remote_worker_adhd',time:Date.now()-3600000*5,likes:22,replies:[],avatar:'💼'},
-  {id:'s5',pinned:false,tag:'Question',
-   title:'ADHD in job interviews — any strategies that actually work?',
-   body:'I am consistently terrible in interviews. Lose my train of thought, go off on tangents, forget questions. I know I can do the job but cannot demonstrate it under interview conditions. Any strategies that have actually helped?',
-   displayName:'interview_anxiety',time:Date.now()-1800000,likes:11,replies:[],avatar:'❓'},
-];
+const SEEDS = []; // only real posts from the server or this browser are shown
 
 // ── AUTH ──────────────────────────────────────────────────────────
 function init(){
@@ -335,6 +302,11 @@ async function loadPosts(){
     setSyncBadge(false);
   }
   document.getElementById('loadingEl').style.display='none';
+  if(!cloudAvailable){
+    ['signinWall','userBar','newPostBox','postsContainer'].forEach(id=>{document.getElementById(id).style.display='none';});
+    document.querySelector('.filters').style.display='none';
+    return;
+  }
   renderPosts();
 }
 
