@@ -344,7 +344,7 @@ async function saveCloud(post, action){
 function setSyncBadge(online){
   const b=document.getElementById('syncBadge');
   if(online){b.className='sync-badge sync-online';b.textContent='☁ Synced';}
-  else{b.className='sync-badge sync-local';b.textContent='● Local';}
+  else{b.style.display='none';}
 }
 
 // ── POSTING ───────────────────────────────────────────────────────
