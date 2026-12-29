@@ -36,6 +36,11 @@ class SearchIntentTests(unittest.TestCase):
         for gone in ("\u20ac440", "adhdpoint.ie", "veramentalhealth.ie"):
             self.assertNotIn(gone, ie)
 
+    def test_referral_and_wait_wording_is_complete(self):
+        ie = page("adhd-assessment-ireland.html")
+        self.assertIn("local adult mental health team", ie)
+        self.assertIn("some areas are not taking new GP referrals", ie)
+
 
 if __name__ == "__main__":
     unittest.main()
